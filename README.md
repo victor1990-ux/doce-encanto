@@ -7,7 +7,7 @@ Projeto Integrador Transdisciplinar em Engenharia de Software II, Cruzeiro do Su
 
 | | |
 |---|---|
-| 🌐 **Sistema em funcionamento** | `COLE AQUI O LINK DO RENDER` |
+| 🌐 **Sistema em funcionamento** | https://doce-encanto-yvcx.onrender.com |
 | 🎥 **Vídeo narrado (Situação 2)** | `COLE AQUI O LINK` |
 | 🎥 **Vídeo das correções (Situação 3)** | `COLE AQUI O LINK` |
 

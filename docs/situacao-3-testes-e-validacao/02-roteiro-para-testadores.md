@@ -2,8 +2,8 @@
 
 Olá! Obrigado por testar o **Doce Encanto**, uma loja online de cupcakes desenvolvida no meu Projeto Integrador.
 
-- **Endereço do sistema:** `COLE AQUI O LINK DO RENDER`
-- **Formulário para registrar erros e sugestões:** `LINK DO RENDER/teste`
+- **Endereço do sistema:** https://doce-encanto-yvcx.onrender.com
+- **Formulário para registrar erros e sugestões:** https://doce-encanto-yvcx.onrender.com/teste
 
 > O servidor gratuito "dorme" quando ninguém usa. Se a primeira página demorar uns 50 segundos para abrir, é normal.
 
