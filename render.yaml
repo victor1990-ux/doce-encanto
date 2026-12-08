@@ -1,0 +1,16 @@
+# Configuração de publicação no Render (Blueprint)
+services:
+  - type: web
+    name: doce-encanto
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --workers 2 --timeout 60
+    healthCheckPath: /saude
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false

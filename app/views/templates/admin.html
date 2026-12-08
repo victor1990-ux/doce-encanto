@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do Lojista – Doce Encanto</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="/" class="marca">🧁 Doce Encanto <span>Painel do lojista</span></a>
+    <button class="btn sec peq oculto" id="sair">Sair</button>
+  </header>
+  <main>
+    <section class="secao" id="telaLogin" style="max-width:420px;margin:40px auto">
+      <h2>Entrar no painel</h2>
+      <form id="formLogin">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" autocomplete="current-password" required>
+        <div id="erroLogin"></div>
+        <button class="btn" style="width:100%;margin-top:12px">Entrar</button>
+      </form>
+    </section>
+
+    <div id="telaPainel" class="oculto">
+      <div class="filtros" role="tablist">
+        <button class="chip ativo" data-aba="pedidos">📦 Pedidos</button>
+        <button class="chip" data-aba="produtos">🧁 Produtos</button>
+        <button class="chip" data-aba="feedbacks">📝 Avaliações dos testes</button>
+      </div>
+
+      <section id="abaPedidos">
+        <div class="linha" style="align-items:center;margin-bottom:10px">
+          <label for="filtroStatus" style="margin:0;white-space:nowrap">Filtrar por status:</label>
+          <select id="filtroStatus" style="max-width:240px">
+            <option value="">Todos</option>
+            <option value="recebido">Recebido</option>
+            <option value="em_preparo">Em preparo</option>
+            <option value="saiu_para_entrega">Saiu para entrega</option>
+            <option value="entregue">Entregue</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+          <button class="btn sec peq" id="atualizar">Atualizar</button>
+        </div>
+        <div id="msgPedidos"></div>
+        <div id="listaPedidos"></div>
+      </section>
+
+      <section id="abaProdutos" class="oculto">
+        <form id="formProduto" class="secao" style="margin-top:0">
+          <h3 id="tituloForm" style="margin-top:0">Novo produto</h3>
+          <input type="hidden" id="prodId">
+          <div class="linha"><div style="flex:3"><label for="prodNome">Nome</label><input id="prodNome" maxlength="80" required></div>
+            <div style="flex:1"><label for="prodEmoji">Ícone</label><input id="prodEmoji" value="🧁" maxlength="8"></div></div>
+          <label for="prodDescricao">Descrição</label><textarea id="prodDescricao" rows="2" maxlength="300"></textarea>
+          <div class="linha"><div style="flex:1"><label for="prodCategoria">Categoria</label>
+            <select id="prodCategoria"><option>Clássicos</option><option>Especiais</option><option>Brasileiros</option><option>Kits</option></select></div>
+            <div style="flex:1"><label for="prodPreco">Preço (R$)</label><input id="prodPreco" inputmode="decimal" placeholder="12,90" required></div></div>
+          <label style="font-weight:400;display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="prodAtivo" checked style="width:auto"> Disponível na vitrine</label>
+          <div id="msgProduto"></div>
+          <div class="linha" style="margin-top:12px"><button class="btn">Salvar</button><button type="button" class="btn sec" id="cancelarEdicao">Limpar</button></div>
+        </form>
+        <div class="tabela-wrap" style="margin-top:16px"><table>
+          <thead><tr><th></th><th>Produto</th><th>Categoria</th><th>Preço</th><th>Situação</th><th></th></tr></thead>
+          <tbody id="listaProdutos"></tbody>
+        </table></div>
+      </section>
+
+      <section id="abaFeedbacks" class="oculto">
+        <p style="color:var(--cinza)">Avaliações enviadas pelos testadores em <a href="/teste">/teste</a>.</p>
+        <div id="listaFeedbacks"></div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

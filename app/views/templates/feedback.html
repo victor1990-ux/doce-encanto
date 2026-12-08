@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaliar o sistema – Doce Encanto</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="/" class="marca">🧁 Doce Encanto <span>Formulário de teste</span></a>
+    <a class="btn sec peq" href="/">Voltar à loja</a>
+  </header>
+  <main style="max-width:640px">
+    <section class="hero">
+      <h1>Ajude a melhorar o Doce Encanto</h1>
+      <p>Use a loja como um cliente de verdade e registre aqui cada erro, sugestão ou elogio. Se encontrar um erro, anexe uma captura da tela.</p>
+    </section>
+    <form id="formFeedback" class="secao" style="margin-top:0" novalidate>
+      <label for="testador">Seu nome</label>
+      <input id="testador" required autocomplete="name" maxlength="80">
+      <label for="tipo">Tipo</label>
+      <select id="tipo" required>
+        <option value="">Selecione…</option>
+        <option value="bug">🐞 Erro (algo não funcionou)</option>
+        <option value="sugestao">💡 Sugestão de melhoria</option>
+        <option value="elogio">⭐ Funcionou bem / elogio</option>
+      </select>
+      <label for="tela">Tela avaliada</label>
+      <select id="tela" required>
+        <option value="">Selecione…</option>
+        {% for t in telas %}<option>{{ t }}</option>{% endfor %}
+      </select>
+      <label for="descricao">O que você fez e o que aconteceu?</label>
+      <textarea id="descricao" rows="5" maxlength="1000" required placeholder="Ex.: Adicionei 2 cupcakes, cliquei em Finalizar e o botão não respondeu."></textarea>
+      <small id="contador" style="color:var(--cinza)">0 / 1000</small>
+      <label for="imagem">Captura de tela (opcional, até 1,5 MB)</label>
+      <input type="file" id="imagem" accept="image/png,image/jpeg,image/webp">
+      <img id="previa" alt="" class="oculto" style="max-width:100%;max-height:220px;margin-top:8px;border-radius:8px">
+      <div id="msg"></div>
+      <button class="btn" id="enviar" style="width:100%;margin-top:14px">Enviar avaliação</button>
+    </form>
+  </main>
+  <script src="/static/feedback.js"></script>
+</body>
+</html>

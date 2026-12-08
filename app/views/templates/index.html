@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doce Encanto – Cupcakes Gourmet</title>
+  <meta name="description" content="Peça cupcakes gourmet artesanais online e acompanhe seu pedido.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="/" class="marca">🧁 Doce Encanto <span>Cupcakes gourmet artesanais</span></a>
+    <button class="btn carrinho-btn" id="abrirCarrinho" aria-label="Abrir carrinho">🛒 Carrinho <span class="badge" id="qtdCarrinho">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Cupcakes feitos no dia, entregues na sua porta</h1>
+      <p>Escolha seus sabores, finalize em poucos passos e acompanhe seu pedido pelo código.</p>
+    </section>
+
+    <div class="filtros" id="filtros" role="tablist" aria-label="Categorias"></div>
+    <div class="grade" id="vitrine"><p class="vazio">Carregando cardápio…</p></div>
+
+    <section class="secao" id="acompanhar">
+      <h2>Acompanhe seu pedido</h2>
+      <form id="formAcompanhar" class="linha">
+        <input id="codigoBusca" maxlength="12" placeholder="Código do pedido (ex.: DE-1A2B3C)" aria-label="Código do pedido" required>
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+      <div id="resultadoPedido"></div>
+    </section>
+  </main>
+
+  <div class="painel-lateral" id="painelCarrinho" aria-hidden="true">
+    <aside class="gaveta" role="dialog" aria-label="Carrinho">
+      <header><h2 id="tituloGaveta">Seu carrinho</h2><button class="fechar" id="fecharCarrinho" aria-label="Fechar">×</button></header>
+
+      <div id="etapaCarrinho">
+        <div id="itensCarrinho"></div>
+        <div id="avisoCarrinho"></div>
+        <div class="total" style="margin-top:12px"><span>Total</span><span id="totalCarrinho">R$ 0,00</span></div>
+        <p style="color:var(--cinza);font-size:.85rem">Pedido mínimo: R$ 20,00</p>
+        <button class="btn" id="irCheckout" style="width:100%">Finalizar pedido</button>
+      </div>
+
+      <form id="etapaCheckout" class="oculto" novalidate>
+        <label for="nome">Nome completo</label>
+        <input id="nome" autocomplete="name" maxlength="80" required>
+        <label for="telefone">Telefone / WhatsApp</label>
+        <input id="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required>
+        <label for="endereco">Endereço de entrega</label>
+        <textarea id="endereco" rows="2" maxlength="200" autocomplete="street-address" placeholder="Rua, número, bairro, complemento" required></textarea>
+        <label for="pagamento">Forma de pagamento (na entrega)</label>
+        <select id="pagamento" required>
+          <option value="">Selecione…</option>
+          <option value="pix">Pix</option>
+          <option value="cartao">Cartão (maquininha)</option>
+          <option value="dinheiro">Dinheiro</option>
+        </select>
+        <label for="observacao">Observação (opcional)</label>
+        <textarea id="observacao" rows="2" maxlength="300" placeholder="Ex.: sem lactose, entregar após 18h"></textarea>
+        <label style="font-weight:400;display:flex;gap:8px;align-items:flex-start;margin-top:12px">
+          <input type="checkbox" id="lgpd" style="width:auto;margin-top:3px">
+          <span>Autorizo o uso dos meus dados apenas para a entrega deste pedido.</span>
+        </label>
+        <div class="total" style="margin-top:12px"><span>Total</span><span id="totalCheckout">R$ 0,00</span></div>
+        <div id="erroCheckout"></div>
+        <div class="linha" style="margin-top:12px">
+          <button type="button" class="btn sec" id="voltarCarrinho">Voltar</button>
+          <button type="submit" class="btn" id="confirmar" style="flex:1">Confirmar pedido</button>
+        </div>
+      </form>
+
+      <div id="etapaSucesso" class="oculto">
+        <div class="aviso ok">
+          <strong>Pedido recebido! 🎉</strong><br>
+          Guarde o código para acompanhar: <strong id="codigoGerado" style="font-size:1.2rem"></strong>
+        </div>
+        <button class="btn" id="novoPedido" style="width:100%;margin-top:12px">Continuar comprando</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Doce Encanto © 2026 · Projeto acadêmico – Engenharia de Software · <a href="/teste">Testar e avaliar o sistema</a> · <a href="/admin">Área do lojista</a></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
